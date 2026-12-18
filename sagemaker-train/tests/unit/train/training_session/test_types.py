@@ -85,9 +85,13 @@ class TestAdamParams:
 
 class TestSamplingParams:
     def test_defaults(self):
-        # Service requires max_tokens >= 512; default must satisfy it.
+        # Default kept at 512 so existing callers are unchanged.
         p = SamplingParams()
         assert p.max_tokens == 512
+
+    def test_max_tokens_one_for_prompt_scoring(self):
+        # The service accepts max_tokens >= 1; 1 is the prompt-scoring call.
+        assert SamplingParams(max_tokens=1)._to_api() == {"maxTokens": 1}
 
     def test_to_api(self):
         p = SamplingParams(max_tokens=512, temperature=0.7, top_k=50)

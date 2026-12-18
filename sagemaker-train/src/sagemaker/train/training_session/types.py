@@ -1235,8 +1235,11 @@ class SamplingParams(_ForbidExtraBase):
     """Parameters for sampling / inference operations.
 
     Args:
-        max_tokens: Maximum number of tokens to generate. The service requires
-            a minimum of 512.
+        max_tokens: Maximum number of tokens to generate (at least 1). Use
+            ``max_tokens=1`` with ``include_prompt_logprobs=True`` and
+            ``topk_prompt_logprobs=K`` on ``sample`` to score a prompt (for
+            example, a teacher's top-K log probabilities for distillation)
+            without a long generation. Defaults to 512.
         temperature: Sampling temperature. Must not be negative; 0 is greedy
             decoding. The service applies its own upper limit.
         top_p: Nucleus sampling probability threshold, between 0 and 1. It is a
