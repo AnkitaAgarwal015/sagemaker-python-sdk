@@ -1237,8 +1237,7 @@ class SamplingParams(_ForbidExtraBase):
     Args:
         max_tokens: Maximum number of tokens to generate (at least 1). Use
             ``max_tokens=1`` with ``include_prompt_logprobs=True`` and
-            ``topk_prompt_logprobs=K`` on ``sample`` to score a prompt (for
-            example, a teacher's top-K log probabilities for distillation)
+            ``topk_prompt_logprobs=K`` on ``sample`` to score a prompt
             without a long generation. Defaults to 512.
         temperature: Sampling temperature. Must not be negative; 0 is greedy
             decoding. The service applies its own upper limit.
